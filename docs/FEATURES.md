@@ -75,10 +75,11 @@ Night Cluster is the default theme. Brand colors are resource tokens (`dc_brand_
 
 The release APK is built by GitHub Actions (`.github/workflows/release.yml`), not checked into git.
 
-- Latest release, including the asset download API URL: <https://api.github.com/repos/michaelsam94/DriveCore/releases/latest>
+- Latest release API: <https://api.github.com/repos/michaelsam94/DriveCore/releases/latest>
+- APK download API: <https://api.github.com/repos/michaelsam94/DriveCore/releases/assets/870276424>
 - Direct file: <https://github.com/michaelsam94/DriveCore/releases/latest/download/DriveCore-standard-release.apk>
 
-The `assets[].url` field in that API response is the asset download endpoint (`https://api.github.com/repos/michaelsam94/DriveCore/releases/assets/<id>`). Fetch the bytes with `Accept: application/octet-stream`. `assets[].browser_download_url` is the direct file link.
+Fetch the APK bytes from the download API with `Accept: application/octet-stream`.
 
 ```bash
 curl -sL https://api.github.com/repos/michaelsam94/DriveCore/releases/latest \

@@ -8,17 +8,18 @@ Feature-by-feature description: [docs/FEATURES.md](docs/FEATURES.md). No head-un
 
 ## Download the release APK
 
-GitHub Actions builds and signs the standard release APK on every push to `main`. The file is not stored in git.
+GitHub Actions builds and signs the standard release APK. The file is not stored in git. A new build runs when a version tag is pushed, or when the release workflow is started by hand.
 
 | | |
 |---|---|
 | Latest release API | https://api.github.com/repos/michaelsam94/DriveCore/releases/latest |
-| Asset download API | The `assets[].url` field of that response (`https://api.github.com/repos/michaelsam94/DriveCore/releases/assets/<id>`). Send `Accept: application/octet-stream`. |
+| APK download API | https://api.github.com/repos/michaelsam94/DriveCore/releases/assets/870276424 |
 | Direct file | https://github.com/michaelsam94/DriveCore/releases/latest/download/DriveCore-standard-release.apk |
 
 ```bash
-curl -sL https://api.github.com/repos/michaelsam94/DriveCore/releases/latest \
-  | jq -r '.assets[] | select(.name=="DriveCore-standard-release.apk") | {api: .url, file: .browser_download_url}'
+curl -L -H "Accept: application/octet-stream" \
+  -o DriveCore-standard-release.apk \
+  https://api.github.com/repos/michaelsam94/DriveCore/releases/assets/870276424
 ```
 
 Install the APK on an Android Automotive emulator or head unit. A phone will reject it. The signature is a demo key created in CI, not an OEM platform key.
