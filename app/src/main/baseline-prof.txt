@@ -1,4 +1,0 @@
-tech/softera/drivecore/MainActivity
-tech/softera/drivecore/feature/dashboard/DashboardScreen
-tech/softera/drivecore/telemetry/NativeTelemetrySource
-HSPLtech/softera/drivecore/DriveCoreApp
