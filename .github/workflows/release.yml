@@ -1,0 +1,60 @@
+name: release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK, NDK, and CMake
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install \
+            "platforms;android-35" \
+            "build-tools;35.0.0" \
+            "ndk;28.2.13676358" \
+            "cmake;3.22.1"
+
+      - name: Create a demo signing key
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/drivecore-ci.jks" \
+            -alias drivecore -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass drivecore-ci -keypass drivecore-ci \
+            -dname "CN=DriveCore CI, OU=Demo, O=Softera, C=US"
+
+      - name: Assemble the standard release APK
+        env:
+          DRIVECORE_KEYSTORE: ${{ runner.temp }}/drivecore-ci.jks
+          DRIVECORE_STORE_PASSWORD: drivecore-ci
+          DRIVECORE_KEY_ALIAS: drivecore
+          DRIVECORE_KEY_PASSWORD: drivecore-ci
+        run: ./gradlew :app:assembleStandardRelease --stacktrace
+
+      - name: Publish the APK on the v1.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(find app/build/outputs/apk/standard/release -name '*.apk' -print -quit)
+          cp "$APK" DriveCore-standard-release.apk
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 DriveCore-standard-release.apk --clobber
+          else
+            gh release create v1.0.0 DriveCore-standard-release.apk \
+              --title "DriveCore 1.0.0" \
+              --notes "Standard-flavor release APK, signed with the CI demo key. Install on an Android Automotive emulator or head unit. This build is a simulator. It is not an ISO 26262 component."
+          fi

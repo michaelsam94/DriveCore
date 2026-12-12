@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <overlayable name="DriveCoreTheme">
+        <policy type="public">
+            <item type="color" name="dc_brand_50"/>
+            <item type="color" name="dc_brand_100"/>
+            <item type="color" name="dc_brand_400"/>
+            <item type="color" name="dc_brand_600"/>
+            <item type="color" name="dc_brand_900"/>
+        </policy>
+    </overlayable>
+</resources>

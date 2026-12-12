@@ -1,0 +1,17 @@
+android_app_import {
+    name: "DriveCore",
+    apk: "DriveCore.apk",
+    privileged: true,
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    required: ["privapp_whitelist_tech.softera.drivecore"],
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_tech.softera.drivecore",
+    src: "privapp-permissions-tech.softera.drivecore.xml",
+    sub_dir: "permissions",
+    filename_from_src: true,
+}

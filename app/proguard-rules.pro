@@ -1,0 +1,3 @@
+-keep class tech.softera.drivecore.telemetry.NativeEngine { *; }
+-keepclasseswithmembernames class * { native <methods>; }
+-keep class tech.softera.drivecore.** { *; }

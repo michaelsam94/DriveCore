@@ -1,0 +1,20 @@
+syntax = "proto3";
+option java_package = "tech.softera.drivecore.datastore.proto";
+option java_multiple_files = true;
+
+message UserSettingsProto {
+  int32 speed_unit = 1;
+  int32 driver_side = 2;
+  bool background_monitoring = 3;
+  int32 log_retention_days = 4;
+  int32 source_mode = 5;
+  float overspeed_factor = 6;
+  float tire_low_kpa = 7;
+  float tire_critical_kpa = 8;
+  float soc_warn_percent = 9;
+  float soc_critical_percent = 10;
+  float battery_warn_c = 11;
+  float battery_critical_c = 12;
+  bool show_restriction_overlay = 13;
+  float speed_limit_mps = 14;
+}

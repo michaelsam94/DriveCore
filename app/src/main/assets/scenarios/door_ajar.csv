@@ -1,0 +1,5 @@
+t_s,speed_kmh,gear,grade_pct,ambient_c,events
+0,0,P,0,15,4
+4,0,D,0,15,4
+12,30,D,0,15,4
+40,0,P,0,15,0

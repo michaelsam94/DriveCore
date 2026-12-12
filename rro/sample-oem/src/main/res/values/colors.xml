@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dc_brand_400">#FFB240</color>
+    <color name="dc_brand_600">#C68412</color>
+    <color name="dc_brand_900">#4A3208</color>
+    <color name="dc_brand_50">#FFF4E0</color>
+    <color name="dc_brand_100">#FFE0A8</color>
+</resources>

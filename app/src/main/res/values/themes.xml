@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DriveCore" parent="android:Theme.Material.NoActionBar"/>
+    <style name="Theme.DriveCore.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/dc_neutral_950</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.DriveCore</item>
+    </style>
+    <color name="dc_neutral_950">#0B0E11</color>
+</resources>

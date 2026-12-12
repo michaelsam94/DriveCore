@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dc_brand_50">#E6FBFA</color>
+    <color name="dc_brand_100">#BFF3F0</color>
+    <color name="dc_brand_400">#19C2B8</color>
+    <color name="dc_brand_600">#0E9990</color>
+    <color name="dc_brand_900">#063B38</color>
+    <color name="dc_neutral_50">#F3F5F7</color>
+    <color name="dc_neutral_100">#E6EAEE</color>
+    <color name="dc_neutral_200">#CDD4DB</color>
+    <color name="dc_neutral_600">#5B6773</color>
+    <color name="dc_neutral_900">#151A1F</color>
+    <color name="dc_neutral_950">#0B0E11</color>
+    <color name="dc_surface_high">#1C232A</color>
+    <color name="dc_semantic_success">#2E7D32</color>
+    <color name="dc_semantic_warning">#F57C00</color>
+    <color name="dc_semantic_error">#B00020</color>
+    <color name="dc_semantic_info">#0277BD</color>
+    <color name="dc_semantic_error_night">#FF5A65</color>
+    <color name="dc_semantic_warning_night">#FFB240</color>
+    <color name="dc_semantic_success_night">#5BD46A</color>
+    <color name="dc_regen">#5BD46A</color>
+</resources>

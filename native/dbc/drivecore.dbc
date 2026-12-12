@@ -1,0 +1,52 @@
+VERSION "1.0"
+
+NS_ :
+
+BS_:
+
+BU_: VCU IMU BMS HVAC TPMS BODY
+
+BO_ 193 VCU_Drive: 8 VCU
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h" GATEWAY
+ SG_ MotorRpm : 16|16@1- (1,0) [-32768|32767] "rpm" GATEWAY
+ SG_ Gear : 32|4@1+ (1,0) [0|15] "" GATEWAY
+ SG_ AccelPedal : 36|8@1+ (0.4,0) [0|102] "%" GATEWAY
+ SG_ BrakePressed : 44|1@1+ (1,0) [0|1] "" GATEWAY
+ SG_ AliveCtr : 48|4@1+ (1,0) [0|15] "" GATEWAY
+ SG_ CRC8 : 56|8@1+ (1,0) [0|255] "" GATEWAY
+
+BO_ 272 IMU_Accel: 8 IMU
+ SG_ LongAccel : 0|16@1- (0.01,0) [-327.68|327.67] "m/s^2" GATEWAY
+ SG_ LatAccel : 16|16@1- (0.01,0) [-327.68|327.67] "m/s^2" GATEWAY
+ SG_ AliveCtr : 48|4@1+ (1,0) [0|15] "" GATEWAY
+ SG_ CRC8 : 56|8@1+ (1,0) [0|255] "" GATEWAY
+
+BO_ 416 BMS_Status: 8 BMS
+ SG_ SoC : 0|10@1+ (0.1,0) [0|100] "%" GATEWAY
+ SG_ PackVoltage : 16|16@1+ (0.1,0) [0|6553.5] "V" GATEWAY
+ SG_ PackCurrent : 32|16@1- (0.1,0) [-3276.8|3276.7] "A" GATEWAY
+ SG_ PackTemp : 48|8@1+ (1,-40) [-40|215] "C" GATEWAY
+
+BO_ 752 HVAC_Status: 8 HVAC
+ SG_ CabinTemp : 0|8@1+ (0.5,-40) [-40|87.5] "C" GATEWAY
+ SG_ Setpoint : 8|8@1+ (0.5,-40) [-40|87.5] "C" GATEWAY
+ SG_ FanLevel : 16|4@1+ (1,0) [0|15] "" GATEWAY
+ SG_ AcOn : 20|1@1+ (1,0) [0|1] "" GATEWAY
+
+BO_ 944 TPMS_Status: 8 TPMS
+ SG_ PressureFL : 0|8@1+ (2,0) [0|510] "kPa" GATEWAY
+ SG_ PressureFR : 8|8@1+ (2,0) [0|510] "kPa" GATEWAY
+ SG_ PressureRL : 16|8@1+ (2,0) [0|510] "kPa" GATEWAY
+ SG_ PressureRR : 24|8@1+ (2,0) [0|510] "kPa" GATEWAY
+ SG_ TempFL : 32|8@1+ (1,-40) [-40|215] "C" GATEWAY
+ SG_ TempFR : 40|8@1+ (1,-40) [-40|215] "C" GATEWAY
+ SG_ TempRL : 48|8@1+ (1,-40) [-40|215] "C" GATEWAY
+ SG_ TempRR : 56|8@1+ (1,-40) [-40|215] "C" GATEWAY
+
+BO_ 1024 Body_Status: 8 BODY
+ SG_ DoorFL : 0|1@1+ (1,0) [0|1] "" GATEWAY
+ SG_ DoorFR : 1|1@1+ (1,0) [0|1] "" GATEWAY
+ SG_ DoorRL : 2|1@1+ (1,0) [0|1] "" GATEWAY
+ SG_ DoorRR : 3|1@1+ (1,0) [0|1] "" GATEWAY
+ SG_ DriverBelt : 4|1@1+ (1,0) [0|1] "" GATEWAY
+ SG_ ParkBrake : 5|1@1+ (1,0) [0|1] "" GATEWAY

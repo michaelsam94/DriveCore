@@ -1,0 +1,2 @@
+Barlow Semi Condensed, Inter, and JetBrains Mono are used under the SIL Open Font License 1.1.
+Source: Google Fonts (Barlow, Inter) and JetBrains (JetBrains Mono).
